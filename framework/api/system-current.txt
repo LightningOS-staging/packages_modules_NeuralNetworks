@@ -62,6 +62,20 @@ package android.app.ondeviceintelligence {
     field public static final int FEATURE_STATUS_UNAVAILABLE = 0; // 0x0
   }
 
+  @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public final class GatewaySession implements AutoCloseable {
+    method public void close();
+    method @NonNull public android.os.IBinder getServiceBinder();
+    method @NonNull public android.os.PersistableBundle getServiceMetadata();
+  }
+
+  @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public interface GatewaySessionCallback {
+    method public void onSessionClosed();
+    method public void onSessionConnected(@NonNull android.app.ondeviceintelligence.GatewaySession);
+    method public void onSessionError(int, @NonNull String);
+    field public static final int SESSION_ERROR_DISCONNECTED = 1; // 0x1
+    field public static final int SESSION_ERROR_NOT_AVAILABLE = 2; // 0x2
+  }
+
   @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_25q4") public final class InferenceInfo implements android.os.Parcelable {
     method public int describeContents();
     method public long getEndTimeMillis();
@@ -115,11 +129,15 @@ package android.app.ondeviceintelligence {
   }
 
   public final class OnDeviceIntelligenceManager {
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void createGatewaySession(@NonNull android.content.ComponentName, @NonNull java.util.concurrent.Executor, @NonNull android.app.ondeviceintelligence.GatewaySessionCallback);
+    method @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void fetchContentProtectionModel(@NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.contentprotection.ContentProtectionModel, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void fetchEmbeddingModel(@NonNull String, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.embedding.EmbeddingModel, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void fetchImageDescriptionModel(@NonNull String, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.imagedescription.ImageDescriptionModel, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @NonNull @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public java.util.List<android.content.ComponentName> getAvailableAiGatewayBackends();
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void getFeature(int, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.Feature, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void getFeatureDetails(@NonNull android.app.ondeviceintelligence.Feature, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.FeatureDetails, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_25q4") @NonNull @RequiresPermission(android.Manifest.permission.DUMP) public java.util.List<android.app.ondeviceintelligence.InferenceInfo> getLatestInferenceInfo(long);
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @RequiresPermission(android.Manifest.permission.DUMP) public void getLatestInferenceInfo(long, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<java.util.List<android.app.ondeviceintelligence.InferenceInfo>, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @Nullable @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public String getRemoteServicePackageName();
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void getVersion(@NonNull java.util.concurrent.Executor, @NonNull java.util.function.LongConsumer);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void listEmbeddingModels(@NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<java.util.List<android.app.ondeviceintelligence.embedding.EmbeddingModel>, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
@@ -145,10 +163,16 @@ package android.app.ondeviceintelligence {
     method @NonNull public String getModelSignature();
     method @NonNull public String getName();
     method public void getStatus(@NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<Integer, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public default void prewarm(@Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.os.PersistableBundle, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     field public static final int MODEL_STATUS_AVAILABLE = 3; // 0x3
     field public static final int MODEL_STATUS_DOWNLOADABLE = 1; // 0x1
     field public static final int MODEL_STATUS_DOWNLOADING = 2; // 0x2
     field public static final int MODEL_STATUS_UNAVAILABLE = 0; // 0x0
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final String OPTION_OVERRIDE_REQUEST_KIND = "android.app.ondeviceintelligence.OPTION_OVERRIDE_REQUEST_KIND";
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int REQUEST_KIND_INTERACTIVE = 1; // 0x1
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int REQUEST_KIND_NON_INTERACTIVE = 2; // 0x2
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int REQUEST_KIND_OPPORTUNISTIC = 3; // 0x3
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int REQUEST_KIND_UNSPECIFIED = 0; // 0x0
   }
 
   @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public final class Part implements AutoCloseable android.os.Parcelable {
@@ -201,10 +225,66 @@ package android.app.ondeviceintelligence {
 
 }
 
+package android.app.ondeviceintelligence.contentprotection {
+
+  @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") public final class ContentProtectionModel implements android.app.ondeviceintelligence.OnDeviceModel android.os.Parcelable {
+    ctor public ContentProtectionModel(@NonNull android.app.ondeviceintelligence.Feature, @NonNull String, long, long);
+    method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void countTokens(@NonNull android.app.ondeviceintelligence.Content, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<Long, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
+    method public int describeContents();
+    method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void download(@Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.app.ondeviceintelligence.ModelDownloadCallback);
+    method public long getMaxTokenLimit();
+    method @NonNull public String getModelSignature();
+    method @NonNull public String getName();
+    method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void getStatus(@NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<Integer, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
+    method public long getSupportedSensitivityCategories();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void prewarm(@Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.os.PersistableBundle, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
+    method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void scanContent(@NonNull android.app.ondeviceintelligence.contentprotection.ContentProtectionRequest, @Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.contentprotection.ContentProtectionResponse, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
+    method public void writeToParcel(@NonNull android.os.Parcel, int);
+    field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.contentprotection.ContentProtectionModel> CREATOR;
+  }
+
+  @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") public final class ContentProtectionRequest implements AutoCloseable android.os.Parcelable {
+    ctor public ContentProtectionRequest(@NonNull android.app.ondeviceintelligence.Content);
+    method public void close() throws java.io.IOException;
+    method public int describeContents();
+    method @NonNull public android.app.ondeviceintelligence.Content getContent();
+    method @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") @NonNull public android.os.PersistableBundle getRequestOptions();
+    method public void writeToParcel(@NonNull android.os.Parcel, int);
+    field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.contentprotection.ContentProtectionRequest> CREATOR;
+  }
+
+  @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") public static final class ContentProtectionRequest.Builder {
+    ctor public ContentProtectionRequest.Builder(@NonNull android.app.ondeviceintelligence.Content);
+    method @NonNull public android.app.ondeviceintelligence.contentprotection.ContentProtectionRequest build();
+    method @NonNull public android.app.ondeviceintelligence.contentprotection.ContentProtectionRequest.Builder setRequestOptions(@NonNull android.os.PersistableBundle);
+  }
+
+  @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") public final class ContentProtectionResponse implements android.os.Parcelable {
+    method @NonNull public static android.app.ondeviceintelligence.contentprotection.ContentProtectionResponse createInsensitive();
+    method @NonNull public static android.app.ondeviceintelligence.contentprotection.ContentProtectionResponse createSensitive(long);
+    method public int describeContents();
+    method public long getDetectedCategories();
+    method public boolean isSensitive();
+    method public void writeToParcel(@NonNull android.os.Parcel, int);
+    field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.contentprotection.ContentProtectionResponse> CREATOR;
+    field public static final long FLAG_CATEGORY_BIOMETRICS = 64L; // 0x40L
+    field public static final long FLAG_CATEGORY_FINANCE = 8L; // 0x8L
+    field public static final long FLAG_CATEGORY_HEALTH = 1L; // 0x1L
+    field public static final long FLAG_CATEGORY_POLITICS = 2L; // 0x2L
+    field public static final long FLAG_CATEGORY_RACE = 16L; // 0x10L
+    field public static final long FLAG_CATEGORY_RELIGION = 4L; // 0x4L
+    field public static final long FLAG_CATEGORY_SEXUAL_ORIENTATION = 32L; // 0x20L
+    field public static final long FLAG_CATEGORY_TRADE_UNIONS = 128L; // 0x80L
+    field public static final long FLAG_CATEGORY_UNKNOWN = 0L; // 0x0L
+  }
+
+}
+
 package android.app.ondeviceintelligence.embedding {
 
   @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public final class EmbeddingModel implements android.app.ondeviceintelligence.OnDeviceModel android.os.Parcelable {
     ctor public EmbeddingModel(@NonNull android.app.ondeviceintelligence.Feature, @NonNull String, @IntRange(from=1) int, @NonNull java.util.List<Integer>, @IntRange(from=1) int, @NonNull android.os.LocaleList);
+    ctor @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public EmbeddingModel(@NonNull android.app.ondeviceintelligence.Feature, @NonNull String, @IntRange(from=1) int, @NonNull java.util.List<Integer>, @IntRange(from=1) int, @NonNull android.os.LocaleList, @Nullable java.time.LocalDate, @Nullable java.time.LocalDate);
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void countTokens(@NonNull android.app.ondeviceintelligence.Content, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<Long, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method public int describeContents();
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void download(@Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.app.ondeviceintelligence.ModelDownloadCallback);
@@ -213,9 +293,12 @@ package android.app.ondeviceintelligence.embedding {
     method @IntRange(from=1) public long getMaxTokenLimit();
     method @NonNull public String getModelSignature();
     method @NonNull public String getName();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @Nullable public java.time.LocalDate getReleaseDate();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @Nullable public java.time.LocalDate getShutdownDate();
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void getStatus(@NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<Integer, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @NonNull public android.os.LocaleList getSupportedLocales();
     method @NonNull public java.util.List<Integer> getSupportedModalities();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void prewarm(@Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.os.PersistableBundle, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method public void writeToParcel(@NonNull android.os.Parcel, int);
     field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.embedding.EmbeddingModel> CREATOR;
     field public static final int MODALITY_AUDIO = 2; // 0x2
@@ -228,8 +311,25 @@ package android.app.ondeviceintelligence.embedding {
     method public void close() throws java.io.IOException;
     method public int describeContents();
     method @NonNull public java.util.List<android.app.ondeviceintelligence.Content> getContent();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @NonNull public android.os.PersistableBundle getRequestOptions();
     method public void writeToParcel(@NonNull android.os.Parcel, int);
     field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.embedding.EmbeddingRequest> CREATOR;
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final String OPTION_OUTPUT_DIMENSION = "android.app.ondeviceintelligence.embedding.OPTION_OUTPUT_DIMENSION";
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final String OPTION_TASK_TYPE = "android.app.ondeviceintelligence.embedding.OPTION_TASK_TYPE";
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_CLASSIFICATION = 4; // 0x4
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_CLUSTERING = 5; // 0x5
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_CODE_RETRIEVAL = 7; // 0x7
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_FACT_VERIFICATION = 3; // 0x3
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_QUESTION_ANSWERING = 2; // 0x2
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_RETRIEVAL_DOCUMENT = 1; // 0x1
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_RETRIEVAL_QUERY = 0; // 0x0
+    field @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final int TASK_TYPE_SEMANTIC_SIMILARITY = 6; // 0x6
+  }
+
+  @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final class EmbeddingRequest.Builder {
+    ctor public EmbeddingRequest.Builder(@NonNull java.util.List<android.app.ondeviceintelligence.Content>);
+    method @NonNull public android.app.ondeviceintelligence.embedding.EmbeddingRequest build();
+    method @NonNull public android.app.ondeviceintelligence.embedding.EmbeddingRequest.Builder setRequestOptions(@NonNull android.os.PersistableBundle);
   }
 
   @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public final class EmbeddingResponse implements android.os.Parcelable {
@@ -270,6 +370,7 @@ package android.app.ondeviceintelligence.imagedescription {
     method @NonNull public String getName();
     method @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void getStatus(@NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<Integer, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @NonNull public android.os.LocaleList getSupportedLocales();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @RequiresPermission(android.Manifest.permission.USE_ON_DEVICE_INTELLIGENCE) public void prewarm(@Nullable android.os.CancellationSignal, @NonNull java.util.concurrent.Executor, @NonNull android.os.OutcomeReceiver<android.os.PersistableBundle, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method public void writeToParcel(@NonNull android.os.Parcel, int);
     field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.imagedescription.ImageDescriptionModel> CREATOR;
   }
@@ -281,8 +382,18 @@ package android.app.ondeviceintelligence.imagedescription {
     method public int describeContents();
     method @NonNull public android.app.ondeviceintelligence.Content getContent();
     method @Nullable public java.util.Locale getLocale();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @Nullable public String getPrompt();
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") @NonNull public android.os.PersistableBundle getRequestOptions();
     method public void writeToParcel(@NonNull android.os.Parcel, int);
     field @NonNull public static final android.os.Parcelable.Creator<android.app.ondeviceintelligence.imagedescription.ImageDescriptionRequest> CREATOR;
+  }
+
+  @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public static final class ImageDescriptionRequest.Builder {
+    ctor public ImageDescriptionRequest.Builder(@NonNull android.graphics.Bitmap);
+    method @NonNull public android.app.ondeviceintelligence.imagedescription.ImageDescriptionRequest build();
+    method @NonNull public android.app.ondeviceintelligence.imagedescription.ImageDescriptionRequest.Builder setLocale(@NonNull java.util.Locale);
+    method @NonNull public android.app.ondeviceintelligence.imagedescription.ImageDescriptionRequest.Builder setPrompt(@NonNull String);
+    method @NonNull public android.app.ondeviceintelligence.imagedescription.ImageDescriptionRequest.Builder setRequestOptions(@NonNull android.os.PersistableBundle);
   }
 
   @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public final class ImageDescriptionResponse implements android.os.Parcelable {
@@ -306,10 +417,20 @@ package android.app.ondeviceintelligence.imagedescription {
 
 package android.service.ondeviceintelligence {
 
+  @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public abstract class OnDeviceIntelligenceGatewayService extends android.app.Service {
+    ctor public OnDeviceIntelligenceGatewayService();
+    method @Nullable public final android.os.IBinder onBind(@Nullable android.content.Intent);
+    method @NonNull public abstract android.os.IBinder onBindGateway();
+    method @NonNull public abstract android.os.PersistableBundle onGetServiceMetadata();
+    field public static final String KEY_SERVICE_VERSION = "android.service.ondeviceintelligence.key.SERVICE_VERSION";
+    field public static final String SERVICE_INTERFACE = "android.service.ondeviceintelligence.OnDeviceIntelligenceGatewayService";
+  }
+
   public abstract class OnDeviceIntelligenceService extends android.app.Service {
     ctor public OnDeviceIntelligenceService();
     method @Nullable public final android.os.IBinder onBind(@NonNull android.content.Intent);
     method public abstract void onDownloadFeature(int, @NonNull android.app.ondeviceintelligence.Feature, @Nullable android.os.CancellationSignal, @NonNull android.app.ondeviceintelligence.DownloadCallback);
+    method @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") public void onFetchContentProtectionModel(int, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.contentprotection.ContentProtectionModel, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public void onFetchEmbeddingModel(int, @NonNull String, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.embedding.EmbeddingModel, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public void onFetchImageDescriptionModel(int, @NonNull String, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.imagedescription.ImageDescriptionModel, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method public abstract void onGetFeature(int, int, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.Feature, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
@@ -337,9 +458,11 @@ package android.service.ondeviceintelligence {
     method @Nullable public final android.os.IBinder onBind(@NonNull android.content.Intent);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public void onGenerateEmbeddings(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.app.ondeviceintelligence.embedding.EmbeddingRequest, @Nullable android.os.CancellationSignal, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.embedding.EmbeddingResponse, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public void onGenerateImageDescription(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.app.ondeviceintelligence.imagedescription.ImageDescriptionRequest, @Nullable android.os.CancellationSignal, @NonNull android.app.ondeviceintelligence.imagedescription.ImageDescriptionCallback);
+    method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4") public void onGetLatestInferenceInfo(int, long, @NonNull android.os.OutcomeReceiver<java.util.List<android.app.ondeviceintelligence.InferenceInfo>, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @NonNull public abstract void onProcessRequest(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.os.Bundle, int, @Nullable android.os.CancellationSignal, @Nullable android.app.ondeviceintelligence.ProcessingSignal, @NonNull android.app.ondeviceintelligence.ProcessingCallback);
     method @NonNull public abstract void onProcessRequestStreaming(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.os.Bundle, int, @Nullable android.os.CancellationSignal, @Nullable android.app.ondeviceintelligence.ProcessingSignal, @NonNull android.app.ondeviceintelligence.StreamingProcessingCallback);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_25q4") public void onRegisterInferenceServiceLifecycleListener(@NonNull android.service.ondeviceintelligence.OnDeviceSandboxedInferenceService.LifecycleListener);
+    method @FlaggedApi("android.app.privatecompute.flags.enable_intent_classification") public void onScanContent(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.app.ondeviceintelligence.contentprotection.ContentProtectionRequest, @Nullable android.os.CancellationSignal, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.contentprotection.ContentProtectionResponse, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q2") public void onTokenInfoRequest(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.app.ondeviceintelligence.Content, @Nullable android.os.CancellationSignal, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.TokenInfo, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method @NonNull public abstract void onTokenInfoRequest(int, @NonNull android.app.ondeviceintelligence.Feature, @NonNull android.os.Bundle, @Nullable android.os.CancellationSignal, @NonNull android.os.OutcomeReceiver<android.app.ondeviceintelligence.TokenInfo, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);
     method public abstract void onUpdateProcessingState(@NonNull android.os.Bundle, @NonNull android.os.OutcomeReceiver<android.os.PersistableBundle, android.app.ondeviceintelligence.OnDeviceIntelligenceException>);

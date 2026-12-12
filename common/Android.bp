@@ -219,6 +219,8 @@ cc_defaults {
         "-DNAMESPACE_FOR_HASH_FUNCTIONS=farmhash",
         "-DNN_INCLUDE_CPU_IMPLEMENTATION",
         "-DTF_LITE_DISABLE_X86_NEON",
+        // Bulk-suppressed; see b/477268523 for details
+        "-Wno-nontrivial-memcall",
     ],
 }
 
@@ -250,7 +252,6 @@ cc_defaults {
     name: "neuralnetworks_cl_defaults",
     host_supported: false,
     vendor_available: false,
-    cpp_std: "gnu++17", // To match external/tensorflow.
     stl: "libc++_static",
     sdk_version: "current",
     min_sdk_version: "29",
